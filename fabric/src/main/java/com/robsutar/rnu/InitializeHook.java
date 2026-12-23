@@ -9,6 +9,7 @@ import net.fabricmc.fabric.api.command.v1.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
 import net.minecraft.server.level.ServerPlayer;
 import org.jetbrains.annotations.Nullable;
 
@@ -50,7 +51,7 @@ public class InitializeHook implements ModInitializer {
             RNUCommand command = new RNUCommand(this, "resourcepacknoupload");
             LiteralCommandNode<CommandSourceStack> node = dispatcher.register(command);
             dispatcher.register(LiteralArgumentBuilder.<CommandSourceStack>literal("rnu")
-                    .requires(source -> source.hasPermission(2))
+                    .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                     .redirect(node));
         });
 
