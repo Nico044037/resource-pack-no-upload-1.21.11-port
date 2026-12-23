@@ -6,7 +6,7 @@ This repository targets Minecraft Java Edition 1.21.11 and Java 21. The Fabric m
 
 ## Build
 
-Run `gradlew.bat build` on Windows or `./gradlew build` on Linux/macOS with JDK 21.
+Run `gradle build` with Gradle installed and JDK 21.
 
 The original project is licensed under MIT / Apache-2.0. See the included license files.
 
