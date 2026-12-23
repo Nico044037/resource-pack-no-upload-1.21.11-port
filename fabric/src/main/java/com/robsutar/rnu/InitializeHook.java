@@ -47,7 +47,7 @@ public class InitializeHook implements ModInitializer {
             rnu = null;
         });
 
-        CommandRegistrationCallback.EVENT.register((dispatcher, environment) -> {
+        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
             RNUCommand command = new RNUCommand(this, "resourcepacknoupload");
             LiteralCommandNode<CommandSourceStack> node = dispatcher.register(command);
             dispatcher.register(LiteralArgumentBuilder.<CommandSourceStack>literal("rnu")
