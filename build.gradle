@@ -1,13 +1,19 @@
 subprojects {
     apply plugin: 'java'
+
     group = 'com.robsutar.rnu'
     version = '1.21.11'
-    sourceCompatibility = 21
-    targetCompatibility = 21
+
+    extensions.configure(org.gradle.api.plugins.JavaPluginExtension) {
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
+    }
+
     tasks.withType(JavaCompile).configureEach {
         options.encoding = 'UTF-8'
         options.release = 21
     }
+
     tasks.register('copyPublish', Copy) {
         dependsOn jar
         from(layout.buildDirectory.dir("libs").get()) {
@@ -18,6 +24,12 @@ subprojects {
         into(layout.buildDirectory.dir("libs").get().toString() + "/publish")
         rename { fileName -> "${rootProject.name}-${project.name}-${version}.jar" }
     }
-    tasks.named('build') { finalizedBy 'copyPublish' }
-    repositories { mavenCentral() }
+
+    tasks.named('build') {
+        finalizedBy 'copyPublish'
+    }
+
+    repositories {
+        mavenCentral()
+    }
 }
