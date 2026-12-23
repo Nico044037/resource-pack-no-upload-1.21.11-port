@@ -1,13 +1,8 @@
 pluginManagement {
     repositories {
-        maven {
-            name = 'Fabric'
-            url = 'https://maven.fabricmc.net/'
-        }
+        maven { name = 'Fabric'; url = 'https://maven.fabricmc.net/' }
         gradlePluginPortal()
     }
 }
-
 rootProject.name = 'ResourcePackNoUpload'
-
-include ':core', ':bukkit', ':velocity', 'fabric'
+include ':core', ':bukkit', ':fabric'
