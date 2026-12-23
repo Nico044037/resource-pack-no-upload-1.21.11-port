@@ -4,10 +4,9 @@ subprojects {
     group = 'com.robsutar.rnu'
     version = '1.21.11'
 
-    extensions.configure(org.gradle.api.plugins.JavaPluginExtension) {
-        sourceCompatibility = JavaVersion.VERSION_21
-        targetCompatibility = JavaVersion.VERSION_21
-    }
+    def javaExtension = extensions.getByType(org.gradle.api.plugins.JavaPluginExtension)
+    javaExtension.sourceCompatibility = JavaVersion.VERSION_21
+    javaExtension.targetCompatibility = JavaVersion.VERSION_21
 
     tasks.withType(JavaCompile).configureEach {
         options.encoding = 'UTF-8'
