@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "package": "com.robsutar.rnu.fabric.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["MixinServerGamePacketListenerImpl"],
+  "plugin": "com.robsutar.rnu.fabric.internal.MixinConfigPlugin",
+  "server": [],
+  "injectors": { "defaultRequire": 1 }
+}

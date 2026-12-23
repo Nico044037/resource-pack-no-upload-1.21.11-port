@@ -1,0 +1,47 @@
+plugins {
+    id 'fabric-loom' version '1.14.1'
+    id 'maven-publish'
+    alias(libs.plugins.shadow)
+}
+base { archivesName = project.archives_base_name }
+dependencies {
+    implementation project(":core")
+    shadow libs.netty
+    implementation "org.yaml:snakeyaml:2.3"
+    shadow "org.yaml:snakeyaml:2.3"
+    shadow project(":core")
+    minecraft "com.mojang:minecraft:1.21.11"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:0.18.1"
+}
+shadowJar {
+    configurations = [project.configurations.shadow]
+    def shadowPath = project.group.toString() + '.shadow.'
+    relocate 'io.netty', shadowPath + "io.netty"
+    relocate 'org.yaml.snakeyaml', shadowPath + "org.yaml.snakeyaml"
+}
+remapJar {
+    dependsOn shadowJar
+    mustRunAfter shadowJar
+    inputFile = shadowJar.archiveFile.get().asFile
+}
+processResources {
+    def props = [ID: archives_base_name, NAME: rootProject.name, VERSION: version, PACKAGE: project.group.toString()]
+    inputs.properties props
+    filteringCharset 'UTF-8'
+    filesMatching('fabric.mod.json') { expand props }
+}
+tasks.withType(JavaCompile).configureEach { it.options.release = 21 }
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+publishing {
+    publications {
+        create("mavenJava", MavenPublication) {
+            artifactId = archives_base_name
+            from components.java
+        }
+    }
+}
