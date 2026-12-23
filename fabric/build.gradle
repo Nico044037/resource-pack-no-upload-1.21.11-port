@@ -4,8 +4,16 @@ plugins {
     alias(libs.plugins.shadow)
 }
 base { archivesName = project.archives_base_name }
+
+repositories {
+    maven {
+        name = 'Fabric'
+        url = 'https://maven.fabricmc.net/'
+    }
+}
 dependencies {
     implementation project(":core")
+    compileOnly "org.jetbrains:annotations:23.0.0"
     shadow libs.netty
     implementation "org.yaml:snakeyaml:2.3"
     shadow "org.yaml:snakeyaml:2.3"
